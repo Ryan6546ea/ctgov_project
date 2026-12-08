@@ -1,0 +1,1576 @@
+{
+  "batch": "2026-12-07T09:50:02.731179+00:00",
+  "status": "COMPLETED",
+  "restored": true,
+  "metric": "Sum of 17 ordinary query medians (ms), each query group counted once.",
+  "counts": {
+    "groups_per_configuration": 17,
+    "warmups": 306,
+    "timed_executions": 1530,
+    "explain": 153,
+    "explain_analyze": 153
+  },
+  "workload_comparison": [
+    {
+      "configuration": "BASELINE_START",
+      "index_count": 33,
+      "median_sum_ms": 6339.6641,
+      "reduction_pct": 0.0
+    },
+    {
+      "configuration": "A",
+      "index_count": 34,
+      "median_sum_ms": 5735.23455,
+      "reduction_pct": 9.534094243258096
+    },
+    {
+      "configuration": "B",
+      "index_count": 34,
+      "median_sum_ms": 6244.0217,
+      "reduction_pct": 1.508635134154812
+    },
+    {
+      "configuration": "C",
+      "index_count": 34,
+      "median_sum_ms": 6433.6929,
+      "reduction_pct": -1.4831826815556282
+    },
+    {
+      "configuration": "AB",
+      "index_count": 35,
+      "median_sum_ms": 5783.17725,
+      "reduction_pct": 8.777860170856687
+    },
+    {
+      "configuration": "AC",
+      "index_count": 35,
+      "median_sum_ms": 5704.941400000001,
+      "reduction_pct": 10.011929496390815
+    },
+    {
+      "configuration": "BC",
+      "index_count": 35,
+      "median_sum_ms": 6264.08835,
+      "reduction_pct": 1.1921096892183902
+    },
+    {
+      "configuration": "ABC",
+      "index_count": 36,
+      "median_sum_ms": 5774.44365,
+      "reduction_pct": 8.915621412812701
+    }
+  ],
+  "baseline_drift": {
+    "start_ms": 6339.6641,
+    "end_ms": 6289.07235,
+    "change_pct": -0.7980194092617521
+  },
+  "query_comparisons": [
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 179.3378,
+      "min_ms": 177.1116,
+      "max_ms": 186.7889,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3335.7513,
+      "min_ms": 3249.1961,
+      "max_ms": 3348.3241,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 36.332,
+      "min_ms": 35.946,
+      "max_ms": 38.6899,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 175.7603,
+      "min_ms": 172.9176,
+      "max_ms": 187.997,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 74.52295,
+      "min_ms": 73.8102,
+      "max_ms": 75.8506,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 68.3621,
+      "min_ms": 68.2147,
+      "max_ms": 69.9942,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 75.9616,
+      "min_ms": 74.6639,
+      "max_ms": 78.7924,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 69.3756,
+      "min_ms": 69.1347,
+      "max_ms": 71.4787,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 78.2178,
+      "min_ms": 77.0888,
+      "max_ms": 78.7043,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 71.50255,
+      "min_ms": 71.084,
+      "max_ms": 72.3519,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 78.28525,
+      "min_ms": 77.6556,
+      "max_ms": 79.9401,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 72.7341,
+      "min_ms": 72.367,
+      "max_ms": 73.6893,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.207,
+      "min_ms": 0.1741,
+      "max_ms": 0.7941,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 344.37765,
+      "min_ms": 341.9517,
+      "max_ms": 347.962,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 345.07455,
+      "min_ms": 343.1205,
+      "max_ms": 355.8543,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 219.0604,
+      "min_ms": 215.7042,
+      "max_ms": 219.8317,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_START",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1114.80115,
+      "min_ms": 1111.3287,
+      "max_ms": 1117.2426,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 178.57765,
+      "min_ms": 173.9875,
+      "max_ms": 185.3377,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3304.8557,
+      "min_ms": 3274.3899,
+      "max_ms": 3331.3779,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 36.42775,
+      "min_ms": 35.8566,
+      "max_ms": 37.0752,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 172.0693,
+      "min_ms": 169.3439,
+      "max_ms": 179.9537,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 0.2994,
+      "min_ms": 0.2911,
+      "max_ms": 0.3401,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 0.3005,
+      "min_ms": 0.294,
+      "max_ms": 0.8858,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 0.29405,
+      "min_ms": 0.2877,
+      "max_ms": 0.3053,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 0.3185,
+      "min_ms": 0.2914,
+      "max_ms": 0.5333,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 3.9463,
+      "min_ms": 3.4687,
+      "max_ms": 4.9282,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 3.96405,
+      "min_ms": 3.5662,
+      "max_ms": 5.4142,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 4.72905,
+      "min_ms": 3.9597,
+      "max_ms": 5.846,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 5.01795,
+      "min_ms": 4.8375,
+      "max_ms": 5.8859,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "A",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.2356,
+      "min_ms": 0.1683,
+      "max_ms": 0.2874,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 343.0694,
+      "min_ms": 340.9945,
+      "max_ms": 346.7586,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 347.3799,
+      "min_ms": 344.8549,
+      "max_ms": 364.9367,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 216.76915,
+      "min_ms": 216.2539,
+      "max_ms": 218.9681,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "A",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1116.9803,
+      "min_ms": 1113.0575,
+      "max_ms": 1132.4019,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 177.142,
+      "min_ms": 175.8487,
+      "max_ms": 182.5794,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3303.2794,
+      "min_ms": 3281.2519,
+      "max_ms": 3314.0192,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 36.3888,
+      "min_ms": 36.1059,
+      "max_ms": 37.4353,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 175.11765,
+      "min_ms": 172.5167,
+      "max_ms": 180.6853,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 0.3137,
+      "min_ms": 0.3005,
+      "max_ms": 0.4108,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 0.46815,
+      "min_ms": 0.3298,
+      "max_ms": 0.5399,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 101.46195,
+      "min_ms": 100.9886,
+      "max_ms": 102.127,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 155.12445,
+      "min_ms": 152.24,
+      "max_ms": 156.7498,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 0.36085,
+      "min_ms": 0.2941,
+      "max_ms": 0.881,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 0.3284,
+      "min_ms": 0.3201,
+      "max_ms": 0.4667,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 102.2094,
+      "min_ms": 101.8473,
+      "max_ms": 102.5976,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 155.9434,
+      "min_ms": 153.4211,
+      "max_ms": 157.9622,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "B",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.16605,
+      "min_ms": 0.1632,
+      "max_ms": 0.1885,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 345.56695,
+      "min_ms": 340.8639,
+      "max_ms": 350.4504,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 346.55135,
+      "min_ms": 344.056,
+      "max_ms": 349.6001,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 219.1641,
+      "min_ms": 217.2516,
+      "max_ms": 220.2007,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "B",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1124.4351,
+      "min_ms": 1120.3215,
+      "max_ms": 1134.4454,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 177.38625,
+      "min_ms": 172.6259,
+      "max_ms": 180.9054,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3310.5196,
+      "min_ms": 3280.9073,
+      "max_ms": 3349.9268,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 7.14395,
+      "min_ms": 6.615,
+      "max_ms": 8.291,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 172.3107,
+      "min_ms": 167.8474,
+      "max_ms": 174.8323,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 74.8889,
+      "min_ms": 73.9174,
+      "max_ms": 75.893,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 57.8557,
+      "min_ms": 57.3446,
+      "max_ms": 59.6472,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 74.9303,
+      "min_ms": 74.3797,
+      "max_ms": 76.4574,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 58.00745,
+      "min_ms": 57.1912,
+      "max_ms": 111.4082,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 173.9668,
+      "min_ms": 162.8978,
+      "max_ms": 180.7188,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 146.93785,
+      "min_ms": 138.978,
+      "max_ms": 156.3199,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 81.03865,
+      "min_ms": 78.9979,
+      "max_ms": 91.5359,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 62.5372,
+      "min_ms": 61.2252,
+      "max_ms": 64.6595,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "C",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.3345,
+      "min_ms": 0.1679,
+      "max_ms": 0.7046,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 346.35845,
+      "min_ms": 343.3719,
+      "max_ms": 348.823,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 345.40285,
+      "min_ms": 343.6294,
+      "max_ms": 348.1983,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 219.2746,
+      "min_ms": 217.9219,
+      "max_ms": 219.4976,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "C",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1124.79915,
+      "min_ms": 1121.9586,
+      "max_ms": 1138.6273,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 177.30905,
+      "min_ms": 175.1934,
+      "max_ms": 184.8727,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3325.62325,
+      "min_ms": 3299.1054,
+      "max_ms": 3341.1462,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 36.1313,
+      "min_ms": 35.8653,
+      "max_ms": 36.3464,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 170.2373,
+      "min_ms": 168.0803,
+      "max_ms": 173.5148,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 0.36685,
+      "min_ms": 0.3265,
+      "max_ms": 0.5401,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 0.32395,
+      "min_ms": 0.2952,
+      "max_ms": 0.4753,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 0.2865,
+      "min_ms": 0.2839,
+      "max_ms": 0.3812,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 0.3068,
+      "min_ms": 0.2903,
+      "max_ms": 0.5759,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 3.57205,
+      "min_ms": 3.3281,
+      "max_ms": 4.8488,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 2.77005,
+      "min_ms": 2.5462,
+      "max_ms": 4.0143,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 5.0752,
+      "min_ms": 3.9444,
+      "max_ms": 6.4658,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 5.45515,
+      "min_ms": 5.0937,
+      "max_ms": 6.1108,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "AB",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.20255,
+      "min_ms": 0.1626,
+      "max_ms": 0.2754,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 347.19475,
+      "min_ms": 343.9379,
+      "max_ms": 354.9384,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 347.24105,
+      "min_ms": 346.076,
+      "max_ms": 348.766,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 219.62905,
+      "min_ms": 217.7096,
+      "max_ms": 230.7052,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AB",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1141.4524,
+      "min_ms": 1126.6939,
+      "max_ms": 1155.8346,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AC",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 178.26755,
+      "min_ms": 175.4944,
+      "max_ms": 182.9444,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3302.2328,
+      "min_ms": 3267.4334,
+      "max_ms": 3402.8753,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AC",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 6.87785,
+      "min_ms": 6.6369,
+      "max_ms": 7.2792,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 172.3925,
+      "min_ms": 169.827,
+      "max_ms": 185.4466,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 0.314,
+      "min_ms": 0.2982,
+      "max_ms": 0.4791,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 0.2986,
+      "min_ms": 0.2897,
+      "max_ms": 0.4107,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 0.35465,
+      "min_ms": 0.2903,
+      "max_ms": 1.1095,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 0.30515,
+      "min_ms": 0.2896,
+      "max_ms": 0.4126,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 3.7581,
+      "min_ms": 3.3129,
+      "max_ms": 5.2881,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 3.70195,
+      "min_ms": 3.5122,
+      "max_ms": 5.5837,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 4.51465,
+      "min_ms": 3.7299,
+      "max_ms": 6.0321,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 5.92655,
+      "min_ms": 4.9158,
+      "max_ms": 6.9981,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "AC",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.20605,
+      "min_ms": 0.1626,
+      "max_ms": 0.6207,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AC",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 343.74575,
+      "min_ms": 341.8999,
+      "max_ms": 349.0779,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AC",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 344.08245,
+      "min_ms": 343.2442,
+      "max_ms": 348.8765,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AC",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 219.0673,
+      "min_ms": 217.3254,
+      "max_ms": 233.1522,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "AC",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1118.8955,
+      "min_ms": 1115.3644,
+      "max_ms": 1152.547,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BC",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 179.0127,
+      "min_ms": 172.8404,
+      "max_ms": 199.2867,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3326.65705,
+      "min_ms": 3298.2861,
+      "max_ms": 3340.0342,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BC",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 6.7408,
+      "min_ms": 6.4939,
+      "max_ms": 8.4392,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 174.7347,
+      "min_ms": 170.1556,
+      "max_ms": 179.2743,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 0.30535,
+      "min_ms": 0.2986,
+      "max_ms": 0.4161,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 0.32625,
+      "min_ms": 0.323,
+      "max_ms": 0.3403,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 101.46245,
+      "min_ms": 100.7501,
+      "max_ms": 103.23,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 156.75625,
+      "min_ms": 154.7757,
+      "max_ms": 161.9097,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 0.33475,
+      "min_ms": 0.3034,
+      "max_ms": 0.43,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 0.3397,
+      "min_ms": 0.3275,
+      "max_ms": 0.9234,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 102.35925,
+      "min_ms": 102.0395,
+      "max_ms": 105.0176,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 158.42185,
+      "min_ms": 156.9374,
+      "max_ms": 162.9464,
+      "actual_indexes_used": [
+        "B"
+      ]
+    },
+    {
+      "configuration": "BC",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.18125,
+      "min_ms": 0.167,
+      "max_ms": 0.2141,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BC",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 346.40075,
+      "min_ms": 344.4113,
+      "max_ms": 349.3719,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BC",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 352.10395,
+      "min_ms": 348.0393,
+      "max_ms": 365.6378,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BC",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 224.29285,
+      "min_ms": 218.3987,
+      "max_ms": 228.782,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BC",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1133.65845,
+      "min_ms": 1128.6268,
+      "max_ms": 1159.0503,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 177.4688,
+      "min_ms": 175.1397,
+      "max_ms": 185.8285,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3407.87725,
+      "min_ms": 3270.2766,
+      "max_ms": 6015.927,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 6.9484,
+      "min_ms": 6.5506,
+      "max_ms": 7.6652,
+      "actual_indexes_used": [
+        "C"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 166.80435,
+      "min_ms": 161.258,
+      "max_ms": 186.162,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 0.401,
+      "min_ms": 0.3197,
+      "max_ms": 0.5143,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 0.30085,
+      "min_ms": 0.2918,
+      "max_ms": 0.3501,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 0.28755,
+      "min_ms": 0.2846,
+      "max_ms": 0.2966,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 0.29635,
+      "min_ms": 0.2922,
+      "max_ms": 0.3049,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 3.30835,
+      "min_ms": 3.2508,
+      "max_ms": 4.2217,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 2.6049,
+      "min_ms": 2.5458,
+      "max_ms": 3.2871,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 4.7762,
+      "min_ms": 4.0696,
+      "max_ms": 5.5531,
+      "actual_indexes_used": [
+        "A"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 4.79565,
+      "min_ms": 3.8121,
+      "max_ms": 5.1246,
+      "actual_indexes_used": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.2055,
+      "min_ms": 0.1709,
+      "max_ms": 0.2129,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 334.0625,
+      "min_ms": 331.2175,
+      "max_ms": 340.1986,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 337.9155,
+      "min_ms": 334.9597,
+      "max_ms": 349.013,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 211.19955,
+      "min_ms": 208.1167,
+      "max_ms": 216.75,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "ABC",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1115.19095,
+      "min_ms": 1106.8726,
+      "max_ms": 1130.8889,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q1_ALL",
+      "rows": 21201,
+      "median_ms": 177.59515,
+      "min_ms": 172.1317,
+      "max_ms": 182.7742,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q1_VNS",
+      "rows": 622,
+      "median_ms": 3310.66195,
+      "min_ms": 3291.0677,
+      "max_ms": 3343.5256,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q2 DEFAULT S1",
+      "rows": 226,
+      "median_ms": 36.21685,
+      "min_ms": 35.6827,
+      "max_ms": 36.7582,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q3 DEFAULT S1",
+      "rows": 16823,
+      "median_ms": 170.81575,
+      "min_ms": 162.8972,
+      "max_ms": 182.5036,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 SMALL_SMALL S1",
+      "rows": 1,
+      "median_ms": 74.94455,
+      "min_ms": 73.2728,
+      "max_ms": 78.6421,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 SMALL_SMALL S2",
+      "rows": 1,
+      "median_ms": 68.56465,
+      "min_ms": 67.7554,
+      "max_ms": 69.6106,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 SMALL_LARGE S1",
+      "rows": 1,
+      "median_ms": 72.16105,
+      "min_ms": 71.183,
+      "max_ms": 75.243,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 SMALL_LARGE S2",
+      "rows": 1,
+      "median_ms": 65.1651,
+      "min_ms": 63.9167,
+      "max_ms": 65.8658,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 LARGE_SMALL S1",
+      "rows": 2,
+      "median_ms": 73.9888,
+      "min_ms": 72.9252,
+      "max_ms": 75.6114,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 LARGE_SMALL S2",
+      "rows": 2,
+      "median_ms": 70.88645,
+      "min_ms": 67.7477,
+      "max_ms": 79.7346,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 LARGE_LARGE S1",
+      "rows": 186,
+      "median_ms": 77.33765,
+      "min_ms": 76.7788,
+      "max_ms": 78.6513,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q4 LARGE_LARGE S2",
+      "rows": 489,
+      "median_ms": 72.0806,
+      "min_ms": 71.471,
+      "max_ms": 73.4272,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q5 DEFAULT S1",
+      "rows": 3,
+      "median_ms": 0.1704,
+      "min_ms": 0.1658,
+      "max_ms": 0.2644,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q5 DEFAULT S2",
+      "rows": 214,
+      "median_ms": 340.6594,
+      "min_ms": 335.9197,
+      "max_ms": 347.6221,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q6 DEFAULT S1",
+      "rows": 1304,
+      "median_ms": 342.25375,
+      "min_ms": 339.2285,
+      "max_ms": 344.774,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q7 DEFAULT S1",
+      "rows": 1440,
+      "median_ms": 215.42295,
+      "min_ms": 211.7231,
+      "max_ms": 217.9477,
+      "actual_indexes_used": []
+    },
+    {
+      "configuration": "BASELINE_END",
+      "query": "Q7 DEFAULT S2",
+      "rows": 3543,
+      "median_ms": 1120.1473,
+      "min_ms": 1115.1525,
+      "max_ms": 1126.5953,
+      "actual_indexes_used": []
+    }
+  ],
+  "limitations": "Sequential configuration order; server load and cache state affect timings."
+}

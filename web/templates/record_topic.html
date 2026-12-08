@@ -1,0 +1,34 @@
+<section id="source-records" aria-label="{{ record_topics[topic][0] }}">
+{% set key = request.args.get('record_key') if related else none %}
+{% if not related or (topic=='measures' and not key) %}
+<form method="get" class="inline-form" action="#results">
+  {{ hidden_args(['outcome_type','page','stat_page','record_key','name','category']) }}
+  {% if not related %}<label for="record-name">Find {{ record_topics[topic][3]|lower }}</label><input id="record-name" name="name" type="search" maxlength="512" value="{{ request.args.get('name','') }}">{% endif %}
+  {% if topic=='events' and not related %}<label for="event-category">Category</label><select id="event-category" name="category">{% for code in ['','SERIOUS','OTHER'] %}<option value="{{ code }}"{% if request.args.get('category','')==code %} selected{% endif %}>{{ code or 'Both categories' }}</option>{% endfor %}</select>{% endif %}
+  {% if topic=='measures' %}<label for="measure-kind">Outcome type</label><select name="outcome_type" id="measure-kind">{% for t in outcome_types %}<option{% if t==kind %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>{% endif %}<button>Apply</button>
+</form>{% endif %}
+<nav aria-label="{{ record_topics[topic][0] }} records" class="report-sections">
+{% if not related or key %}<a href="{{ records_url(topic,outcome_type=kind) }}">View all {{ record_topics[topic][4]|lower }}</a>{% endif %}
+{% if topic=='measures' %}<a href="{{ records_url('outcomes',key=key,report='measurements',outcome_type=kind) }}">Measurements</a>
+{% elif topic=='events' %}<a href="{{ records_url('safety',key=key,report='events') }}">Event counts by group</a><a href="{{ records_url('safety',report='summaries') }}">Original group summaries</a>{% endif %}
+</nav>
+{% if not related %}
+<div class="table-wrap"><table><caption class="sr-only">{{ record_topics[topic][0] }} distribution</caption>
+<thead><tr><th scope="col">{{ record_topics[topic][3] }}</th>{% if topic=='events' %}<th scope="col">Category</th>{% endif %}<th scope="col">Studies</th><th scope="col">{{ record_topics[topic][4] }}</th></tr></thead>
+<tbody>{% for row in groups_page.rows %}{% set token=topic ~ '.' ~ kind ~ '.' ~ row.representative %}{% set items=records_url(topic,key=token,outcome_type=kind) %}
+<tr><th scope="row"><a href="{{ items }}">{{ value(row.label) }}</a></th>{% if topic=='events' %}<td>{{ value(row.event_category) }}</td>{% endif %}
+<td><a href="{{ cell_link('record_member',token) }}">{{ row.studies|number }}</a></td><td><a href="{{ items }}">{{ row.entries|number }}</a></td></tr>
+{% else %}<tr><td colspan="{{ 4 if topic=='events' else 3 }}">No reported records in this selection.</td></tr>{% endfor %}</tbody></table></div>
+{{ pager(groups_page,'groups','stat_page','#results') }}
+{% else %}
+{% set back = query_url(page=result.page) %}
+<div class="table-wrap"><table><caption class="sr-only">{{ record_topics[topic][4] }}</caption>
+<thead><tr><th scope="col">Study</th>{% for label in (['Facility','City','State','Country','Postal code','Location status'] if topic=='locations' else ['Outcome measure','Type','Time frame','Unit'] if topic=='measures' else ['Event','Category','Organ system']) %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in result.rows %}<tr><td><a href="{{ url_for('study',nct=row.nct_id,back=back) }}">{{ row.nct_id }}</a></td>
+{% if topic=='locations' %}<td><a href="{{ source_url(row.nct_id,'locations','site-' ~ row.id,row.id) }}">{{ value(row.facility_name) }}</a></td>{% for field in ['city','state','country','postal_code','status'] %}<td>{{ value(row[field]) }}</td>{% endfor %}
+{% elif topic=='measures' %}<td><a href="{{ source_url(row.nct_id,'outcomes','measure-' ~ row.id) }}">{{ value(row.title) }}</a></td>{% for field in ['outcome_type','time_frame','unit_of_measure'] %}<td>{{ value(row[field]) }}</td>{% endfor %}
+{% else %}<td><a href="{{ source_url(row.nct_id,'safety','event-' ~ row.id,row.id) }}">{{ value(row.term) }}</a></td><td>{{ value(row.event_category) }}</td><td>{{ value(row.organ_system) }}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="{{ 7 if topic=='locations' else 5 if topic=='measures' else 4 }}">No matching records.</td></tr>{% endfor %}</tbody></table></div>
+{{ pager(result,record_topics[topic][4]|lower,'page','#results') }}
+{% endif %}
+</section>

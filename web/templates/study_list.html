@@ -1,0 +1,37 @@
+<div class="study-list">
+{% set back = query_url(page=result.page) %}
+{% for row in result.rows %}
+<article class="study-record" aria-labelledby="title-{{ row.nct_id }}">
+  <header>
+    <div class="record-meta"><span class="nct-id">{{ row.nct_id }}</span> {{ status(row.overall_status) }}
+      {% if row.start_date_raw %}<span>Started {{ row.start_date_raw }}</span>{% endif %}
+      {{ results(row.has_results) }}
+    </div>
+    <h3 id="title-{{ row.nct_id }}"><a class="study-title" href="{{ url_for('study',nct=row.nct_id,back=back) }}">{{ row.brief_title or row.official_title or row.nct_id }}</a></h3>
+    {% if row.conditions %}<div class="condition-line">{{ row.conditions[:2]|select|join(' · ') }}{% if row.conditions|length>2 %} · +{{ row.conditions|length-2 }} more{% endif %}</div>{% endif %}
+    {% if row.match %}{% set match=row.match %}<div class="match-note">{{ match.field }} · {% if match.field in ('Organization','Intervention') %}<a href="{{ source_url(row.nct_id,'overview' if match.field=='Organization' else 'interventions',match.field|lower ~ '-' ~ match.record_id) }}">{{ match.excerpt }}</a>{% else %}{{ match.excerpt }}{% endif %}</div>{% endif %}
+    {% if row.outside_location %}<div class="match-note">Keyword match outside selected countries · <a href="{{ source_url(row.nct_id,'locations','site-' ~ row.outside_location.id,row.outside_location.id) }}">{{ row.outside_location.label }}</a></div>{% endif %}
+    {% if row.matching_arms %}<div>Matching arms · {% for arm in row.matching_arms %}<a href="{{ source_url(row.nct_id,'interventions','arm-' ~ arm.id) }}">{{ arm.arm_label or 'Arm ' ~ arm.source_order }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+  </header>
+  <dl class="record-preview">
+    <div><dt>Location</dt><dd>{% if row.location %}
+      <a href="{{ url_for('study',nct=row.nct_id,section='locations',page=(row.location.position_in_study-1)//50+1,back=back,_anchor='site-' ~ row.location.id) }}">{{ row.location.label or 'Location details not supplied' }}</a>
+      <small> · <a href="{{ records_url('locations',nct=row.nct_id) }}">{{ row.location.records|number }} {{ 'matching ' if selected.country }}{{ 'site' if row.location.records==1 else 'sites' }}</a></small>
+      {% else %}<span class="missing">Not reported</span>{% endif %}
+      {% if row.countries %}<div class="country-list">{% set country_label = 'Matching countries' if selected.country else 'Countries' %}
+        {% if row.countries|length > 3 %}<details><summary>{{ country_label }}: {{ row.countries[:3]|join(', ') }} · +{{ row.countries|length - 3 }} more</summary>{{ row.countries[3:]|join(', ') }}</details>
+        {% else %}{{ country_label }}: {{ row.countries|join(', ') }}{% endif %}
+      </div>{% endif %}</dd></div>
+    <div><dt>Reported outcome</dt><dd>{% if row.outcome %}
+      <a href="{{ url_for('study',nct=row.nct_id,section='outcomes',outcome_type='ALL',back=back,_anchor='measure-' ~ row.outcome.id) }}">{{ row.outcome.label or 'Untitled measure' }}</a>
+      <small> · <a href="{{ records_url('measures',nct=row.nct_id) }}">{{ row.outcome.records|number }} {{ 'measure' if row.outcome.records==1 else 'measures' }}</a></small>
+      {% else %}<span class="missing">Not reported</span>{% endif %}</dd></div>
+    <div><dt>Adverse event</dt><dd>{% if row.event %}
+      <a href="{{ url_for('study',nct=row.nct_id,section='safety',page=(row.event.position_in_study-1)//25+1,back=back,_anchor='event-' ~ row.event.id) }}">{{ row.event.label or 'Unnamed event' }}</a>
+      <small> · <a href="{{ records_url('events',nct=row.nct_id) }}">{{ row.event.records|number }} {{ 'entry' if row.event.records==1 else 'entries' }}</a></small>
+      {% elif row.safety_reported %}<a href="{{ url_for('study',nct=row.nct_id,section='safety',back=back) }}">Module reported · No individual events listed</a>
+      {% else %}<span class="missing">Not reported</span>{% endif %}</dd></div>
+  </dl>
+</article>
+{% endfor %}
+</div>

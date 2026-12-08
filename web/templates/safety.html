@@ -1,0 +1,17 @@
+<section class="panel content-panel" id="safety-module"><div class="eyebrow">REPORTED RESULTS</div><h2>Adverse-event information</h2>
+<p class="muted">Absence of reported information does not mean that no adverse event occurred.</p>
+{% if data.info %}{{ narrative('Time frame',data.info.time_frame) }}{{ narrative('Description',data.info.description) }}{{ narrative('All-cause mortality comment',data.info.all_cause_mortality_comment) }}<p>Reporting threshold for other non-serious events: <strong>{{ value(data.info.frequency_threshold_raw) }}</strong></p>{% else %}<p class="missing">No adverse-event module was reported for this study.</p>{% endif %}
+</section>
+<section class="panel content-panel"><h2>Original group summaries</h2><p class="muted">These are the reported overall counts. They are independent of the event-detail pages below.</p>
+{% for g in data.groups %}<article class="record-card" id="group-{{ g.id }}"><h3>{{ value(g.title) }} <span class="small muted">({{ value(g.raw_group_id) }})</span></h3>{{ narrative('Group description',g.description) }}
+<div class="table-wrap"><table><thead><tr><th>Reported category</th><th>Affected</th><th>At risk</th></tr></thead><tbody>
+<tr><td>All-cause mortality</td><td>{{ value(g.deaths_num_affected) }}</td><td>{{ value(g.deaths_num_at_risk) }}</td></tr>
+<tr><td>Serious adverse events</td><td>{{ value(g.serious_num_affected) }}</td><td>{{ value(g.serious_num_at_risk) }}</td></tr>
+<tr><td>Other non-serious adverse events</td><td>{{ value(g.other_num_affected) }}</td><td>{{ value(g.other_num_at_risk) }}</td></tr>
+</tbody></table></div></article>{% else %}<p class="missing">No adverse-event groups reported.</p>{% endfor %}</section>
+<section class="panel content-panel"><h2>{{ data.pagination.total|number }} reported events</h2><p class="muted">Each original event entry is kept separately, including entries without counts.</p>
+{% for e in data.events %}<details id="event-{{ e.id }}" class="record-card"><summary><span class="plain-tag">{{ e.event_category }}</span><strong>{{ value(e.term) }}</strong> <span class="small muted">{{ value(e.organ_system) }}</span></summary>
+{{ fields(e,['source_vocabulary','assessment_type']) }}{{ narrative('Notes',e.notes) }}
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>Events</th><th>Affected</th><th>At risk</th></tr></thead><tbody>{% for c in e.counts %}<tr id="event-count-{{ e.id }}-{{ c.source_order }}"><td>{{ value(c.group_title) }} <span class="small muted">({{ value(c.raw_group_id) }})</span></td><td>{{ value(c.num_events) }}</td><td>{{ value(c.num_affected) }}</td><td>{{ value(c.num_at_risk) }}</td></tr>{% else %}<tr><td colspan="4">No counts reported for this event.</td></tr>{% endfor %}</tbody></table></div>
+</details>{% else %}<p class="missing">No event entries reported.</p>{% endfor %}
+{{ pager(data.pagination,'event entries') }}</section>

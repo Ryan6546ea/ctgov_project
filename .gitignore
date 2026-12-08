@@ -1,0 +1,13 @@
+# Local runtime and environments
+/.venv/
+/mysql_instance/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key

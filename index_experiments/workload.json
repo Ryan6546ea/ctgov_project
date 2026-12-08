@@ -1,0 +1,19 @@
+[
+  {"name":"Q1_ALL","question":1,"statement":1},
+  {"name":"Q1_VNS","question":1,"statement":2},
+  {"name":"Q2 DEFAULT S1","question":2,"statement":1},
+  {"name":"Q3 DEFAULT S1","question":3,"statement":1},
+  {"name":"Q4 SMALL_SMALL S1","question":4,"statement":1,"parameters":["Spinal Cord Injuries (SCI)","COMPLETED","Bangladesh"]},
+  {"name":"Q4 SMALL_SMALL S2","question":4,"statement":2,"parameters":["Spinal Cord Injuries (SCI)","COMPLETED","Bangladesh"]},
+  {"name":"Q4 SMALL_LARGE S1","question":4,"statement":1,"parameters":["Spinal Cord Injuries (SCI)","COMPLETED","United States"]},
+  {"name":"Q4 SMALL_LARGE S2","question":4,"statement":2,"parameters":["Spinal Cord Injuries (SCI)","COMPLETED","United States"]},
+  {"name":"Q4 LARGE_SMALL S1","question":4,"statement":1,"parameters":["Stroke","COMPLETED","Bangladesh"]},
+  {"name":"Q4 LARGE_SMALL S2","question":4,"statement":2,"parameters":["Stroke","COMPLETED","Bangladesh"]},
+  {"name":"Q4 LARGE_LARGE S1","question":4,"statement":1,"parameters":["Stroke","COMPLETED","United States"]},
+  {"name":"Q4 LARGE_LARGE S2","question":4,"statement":2,"parameters":["Stroke","COMPLETED","United States"]},
+  {"name":"Q5 DEFAULT S1","question":5,"statement":1},
+  {"name":"Q5 DEFAULT S2","question":5,"statement":2},
+  {"name":"Q6 DEFAULT S1","question":6,"statement":1},
+  {"name":"Q7 DEFAULT S1","question":7,"statement":1},
+  {"name":"Q7 DEFAULT S2","question":7,"statement":2}
+]

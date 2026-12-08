@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import value, status, results, pager, hidden_args, filter_select with context %}
+{% macro applied_filter(name, item, label) -%}
+  <span>{{ label }} <button type="button" class="remove-chip" data-remove-filter="{{ name }}" value="{{ item }}" aria-label="Remove {{ label }}">×</button></span>
+{%- endmacro %}
+{% block title %}Find studies · Clinical Study Explorer{% endblock %}
+{% block content %}
+{% set page_url = request.full_path.removesuffix('?') %}
+{% set clear_url = page_url if clear_url == page_url ~ '#results' else clear_url %}
+<section class="search-intro"><h1>Find clinical studies</h1>
+<label for="keyword">Search by title, acronym, NCT ID, condition, intervention, location, organization, outcome or adverse event</label>
+<div class="keyword-bar"><input id="keyword" type="search" name="q" form="filter-form" value="{{ selected.q }}" maxlength="240" placeholder="e.g. Boston headache"><button type="submit" form="filter-form" id="search-submit" class="button primary">Search</button></div>
+<p class="field-hint">Select Search to apply your changes.</p></section>
+<section id="results" aria-labelledby="results-heading">
+  <div class="results-toolbar">
+    <h2 id="results-heading">{{ cohort_total|number }} matching {{ 'study' if cohort_total==1 else 'studies' }}</h2>
+  </div>
+  {% if exact_report %}
+  <p>Study ID: <strong>{{ selected.exact_nct }}</strong></p>
+  {% else %}
+  <div class="active-filters" aria-label="Applied filters">
+    {% if selected.q %}{{ applied_filter('q', selected.q, 'Keywords: ' ~ selected.q) }}{% endif %}
+    {% if selected.population=='vns' %}{{ applied_filter('population', 'vns', 'VNS subset') }}{% endif %}
+    {% for name in ['condition','status','country'] %}{% for item in selected[name] %}
+      {{ applied_filter(name, item, name|capitalize ~ ': ' ~ ('Not reported' if item==missing_code else item)) }}
+    {% endfor %}{% endfor %}
+    {% for key,label in [('year','Start year'),('date_type','Start date type'),('posted','Structured results'),('org','Organization'),('role','Role')] + design_fields.items()|list %}
+      {% if selected[key] %}
+        {% set item = selected[key] %}
+        {{ applied_filter(key, item, label ~ ': ' ~ ('Not reported' if item==missing_code else {'1':'Posted','0':'Not posted'}.get(item,item) if key=='posted' else item)) }}
+      {% endif %}
+    {% endfor %}
+    {% for key,label in [('arm_type','Arm type')] + member_fields.items()|list %}{% for item in selected[key] %}
+      {{ applied_filter(key, item, labels[selected.record_members[item]] if key=='record_member' else label ~ ': ' ~ item) }}
+    {% endfor %}{% endfor %}
+  </div>
+  {% endif %}
+  <nav aria-label="Search views" class="search-views">
+    <a href="{{ studies_url }}#results"{% if not group_by and not related %} aria-current="page"{% endif %}>Studies</a>
+    <a href="{{ distributions_url }}#results"{% if group_by %} aria-current="page"{% endif %}>Distributions</a>
+  </nav>
+<div class="search-layout">
+<aside class="filters panel" aria-label="Study filters">
+  <form method="get" action="{{ url_for('studies') }}" id="filter-form">
+    <div class="panel-heading"><h2>Filters</h2><a href="{{ clear_url }}" class="text-link">Clear</a></div>
+    <p class="small muted">Multiple selections within a filter match any value. Different filters apply together.</p>
+    <fieldset><legend>Study population</legend><label class="sr-only" for="population">Study population</label><select id="population" name="population">{% for key,label in populations.items() %}<option value="{{ key }}" {% if selected.population==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></fieldset>
+    <fieldset><legend>Condition</legend><p class="field-hint">Select exact original condition labels.</p>
+      <div class="chips" id="condition-chips">{% for label in selected.condition %}<span class="chip"><input type="hidden" name="condition" value="{{ label }}">{{ label }}<button type="button" class="remove-chip" aria-label="Remove {{ label }}">×</button></span>{% endfor %}</div>
+      <label class="sr-only" for="condition-input">Condition label</label>
+      <input name="condition" id="condition-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="condition-options" placeholder="e.g. Stroke" maxlength="160" autocomplete="off">
+      <ul id="condition-options" role="listbox" aria-label="Suggested conditions" hidden></ul>
+      <span id="condition-feedback" class="field-hint" aria-live="polite"></span>
+    </fieldset>
+    <fieldset><legend>Study status</legend><div class="status-options">{% for label in options.statuses %}<label class="check-row"><input type="checkbox" name="status" value="{{ label }}" {% if label in selected.status %}checked{% endif %}><span>{{ value(label) }}</span></label>{% endfor %}</div>
+      {% for label in selected.status if label not in options.statuses %}<label class="check-row"><input type="checkbox" name="status" value="{{ label }}" checked><span>{{ value(label) }}</span></label>{% endfor %}
+    </fieldset>
+    <fieldset><legend>Country</legend><div class="chips" id="country-chips">{% for label in selected.country %}<span class="chip"><input type="hidden" name="country" value="{{ label }}">{{ label }}<button type="button" class="remove-chip" aria-label="Remove {{ label }}">×</button></span>{% endfor %}</div>
+      <label class="sr-only" for="country-input">Country</label><select id="country-input" name="country"><option value="">Any country</option>{% for label in options.countries %}<option value="{{ label }}">{{ value(label) }}</option>{% endfor %}</select>
+      <p class="field-hint">Location country does not indicate recruitment status.</p>
+    </fieldset>
+    {% set advanced_keys = ['year','date_type','posted','org','role','arm_type'] + design_fields|list %}
+    <details class="more-filters"{% if selected.items()|selectattr('0','in',advanced_keys)|selectattr('1')|list %} open{% endif %}>
+      <summary>More filters</summary>
+      <fieldset><legend>Start and results</legend>
+        {{ filter_select('year','Start year',options.years|default([]),selected.year,extra=('unknown','Unknown year')) }}
+        {{ filter_select('date_type','Start date type',options.date_types|default([]),selected.date_type) }}
+        {{ filter_select('posted','Structured results',[],selected.posted,pairs=[('1','Posted'),('0','Not posted'),(missing_code,'Not reported')]) }}
+      </fieldset>
+      <fieldset><legend>Organization</legend>
+        <label for="org">Sponsor or collaborator name</label><input type="search" id="org" name="org" maxlength="512" value="{{ selected.org }}">
+        {{ filter_select('role','Role',[],selected.role,pairs=[('LEAD_SPONSOR','Lead sponsor'),('COLLABORATOR','Collaborator')]) }}
+      </fieldset>
+      <fieldset><legend>Study design</legend>
+        {% for key,label in design_fields.items() %}
+        {{ filter_select(key,label,options.get('design',{}).get(key,[]),selected[key],extra=(missing_code,'Not reported')) }}
+        {% endfor %}
+        <details class="arm-filter"{% if selected.arm_type %} open{% endif %}><summary>Types in the same arm</summary>
+          <p class="field-hint">One arm must include every selected type.</p>
+          {% for item in options.arm_types|default([]) %}<label class="check-row"><input type="checkbox" name="arm_type" value="{{ item }}" {% if item in selected.arm_type %}checked{% endif %}>{{ item }}</label>{% endfor %}
+        </details>
+      </fieldset>
+    </details>
+    {% for key in member_fields %}{% for item in selected[key] %}<input type="hidden" name="{{ key }}" value="{{ item }}">{% endfor %}{% endfor %}
+    {% if group_by %}<input type="hidden" name="group_by" value="{{ group_by }}">{% endif %}
+    <input type="hidden" name="view" value="{{ selected.view }}"><input type="hidden" name="sort" value="{{ selected.sort }}"><input type="hidden" name="size" value="{{ selected.size }}">
+    {% for key in ['report','outcome_type','category','terms','record_key','name'] if request.args.get(key) %}<input type="hidden" name="{{ key }}" value="{{ request.args[key] }}">{% endfor %}
+  </form>
+</aside>
+<div class="view-content">
+  {% if related %}
+    <a class="back-link" href="{{ return_url }}#results">Back to {{ 'distribution' if back_group else ('record list' if back_view!='studies' else 'matching studies') }}</a>
+    <h3>{{ result.total|number }} {{ record_topics[topic][4]|lower if topic is defined else title|lower ~ ' rows' }}</h3>
+    {% if record %}<p class="field-hint">{{ labels[record] }}</p>{% endif %}
+  {% elif origin and not group_by %}
+    <a class="back-link" href="{{ origin }}#results">Back to distribution</a>
+  {% endif %}
+  {% if (group_by=='years' or (not related and not group_by and (selected.year or selected.status or selected.date_type or selected.posted))) %}
+  {% set posted = posted_total if group_by else result.posted %}{% if posted is defined %}
+  <p>{{ posted|number }} with structured results</p>{% endif %}
+  {% endif %}
+  {% if group_by %}
+  <form method="get" class="distribution-options" action="#results">
+    {{ hidden_args(['view','group_by','stat_page','name','page','report','return_to','origin','category','record_key','terms','outcome_type']) }}
+    <label for="group_by">Show distribution by</label>
+    <select id="group_by" name="group_by">{% for key,label in group_choices.items() %}<option value="{{ key }}"{% if group_by==key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button type="submit">Show</button>
+  </form>
+  {% else %}
+  <details class="display-options"><summary>{{ 'Records per page' if related else 'Sort & display' }}</summary>
+    <form method="get" class="sort-form" action="#results">{{ hidden_args(['sort','size','page']) }}
+      {% if not related %}<div><label for="sort">Sort by</label><select name="sort" id="sort">{% for key,info in sorts.items() %}<option value="{{ key }}"{% if selected.sort==key %} selected{% endif %}>{{ info[0] }}</option>{% endfor %}</select></div>{% endif %}
+      {% if related %}<input type="hidden" name="sort" value="{{ selected.sort }}">{% endif %}
+      <div><label for="size">Per page</label><select name="size" id="size">{% for n in [25,50,100] %}<option{% if selected.size==n %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+      <button class="button secondary compact">Apply</button>
+    </form>
+  </details>
+  {% endif %}
+  {% if topic is defined %}{% include 'record_topic.html' %}
+  {% elif selected.view in ('outcomes','safety') %}{% include 'report_rows.html' %}
+  {% elif group_by %}{% include 'statistics.html' %}
+  {% elif result.rows %}
+  {% include 'study_list.html' %}
+  {{ pager(result,selected.view,'page','#results') }}
+  {% else %}
+  <div class="empty-state panel"><h3>No {{ selected.view }} match this search</h3>
+  {% if selected.exact_nct %}{% if exact_exists %}<a href="{{ url_for('study',nct=selected.exact_nct,back=query_url()) }}">Open study {{ selected.exact_nct }}</a>{% else %}<p>{{ selected.exact_nct }} is not in the included dataset.</p>{% endif %}{% endif %}<p>Remove a filter above or edit your search.</p><a class="button secondary" href="{{ clear_url }}">Clear filters</a></div>
+  {% endif %}
+  </div>
+</div></section>
+{% endblock %}

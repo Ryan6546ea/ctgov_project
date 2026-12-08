@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import value, status, results, fields, narrative, pager with context %}
+{% block title %}{{ study.nct_id }} · Clinical Study Explorer{% endblock %}
+{% block content %}
+<section class="detail-intro">
+  <a class="back-link" href="{{ back }}">Back to results</a>
+  <div class="eyebrow">{{ study.nct_id }} <span class="divider">/</span> INCLUDED STUDY</div>
+  <h1>{{ value(study.brief_title) }}</h1>
+  <div class="study-badges">{{ status(study.overall_status) }}{{ results(study.has_results) }}<span class="plain-tag">{{ value(study.study_type) }}</span></div>
+  <div class="condition-tags">{% for c in study.conditions %}<span>{{ value(c.condition_name) }}</span>{% endfor %}</div>
+</section>
+<div class="detail-layout">
+  <aside class="section-nav"><div class="eyebrow">IN THIS STUDY</div><nav aria-label="Study sections">{% for key,label in sections.items() %}<a {% if key==section %}class="selected" aria-current="page"{% endif %} href="{{ url_for('study',nct=nct,section=key,back=back) }}">{{ label }}</a>{% endfor %}</nav><p class="small muted">Reported values are shown as supplied. Missing information is not a reported zero.</p></aside>
+  <div class="detail-content">
+  {% if section=='overview' %}
+    <section class="panel content-panel"><div class="section-title"><div class="eyebrow">PROTOCOL</div><h2>Study overview</h2></div>
+    {{ narrative('Official title',study.official_title) }}
+    {{ fields(study,['primary_purpose','allocation','intervention_model','masking','enrollment_count','enrollment_type']) }}
+    {{ narrative('Brief summary',study.brief_summary) }}
+    {% if study.detailed_description is not none %}<details class="long-text"><summary>Read detailed description</summary><div class="source-text">{{ value(study.detailed_description) }}</div></details>{% endif %}
+    {{ narrative('Reason stopped',study.why_stopped) }}
+    {{ narrative('Intervention model description',study.intervention_model_description) }}{{ narrative('Masking description',study.masking_description) }}
+    </section>
+    <section class="panel content-panel"><h2>Organizations</h2>{% for org in data.organizations %}<div class="org-row" id="organization-{{ org.id }}"><span class="plain-tag">{{ org.source_role }}</span><div><h3>{{ value(org.organization_name) }}</h3><p class="muted">{{ value(org.organization_class) }}</p></div></div>{% else %}<p class="missing">No organization records reported.</p>{% endfor %}</section>
+    <section class="panel content-panel"><h2>Study start</h2>{{ fields(study,['start_date_raw','start_date_type']) }}</section>
+    <section class="panel content-panel"><h2>Eligibility</h2>{{ fields(study,['sex','minimum_age','maximum_age','healthy_volunteers','gender_based']) }}{{ narrative('Criteria',study.eligibility_criteria) }}{{ narrative('Gender description',study.gender_description) }}<p class="small muted">Eligibility describes participation criteria, not the observed participant population.</p></section>
+  {% elif section=='interventions' %}
+    <section class="panel content-panel"><div class="eyebrow">PROTOCOL DESIGN</div><h2>Arms & linked interventions</h2><p class="muted">Only explicitly reported arm-to-intervention associations are shown.</p>
+    {% for arm in data.arms %}<article class="record-card" id="arm-{{ arm.id }}"><div class="record-heading"><h3>{{ value(arm.arm_label) }}</h3><span class="plain-tag">{{ value(arm.arm_type) }}</span></div>{{ narrative('Arm description',arm.description) }}
+      {% for i in arm.interventions %}<div class="intervention"{% if arm.id==i.first_arm %} id="intervention-{{ i.id }}"{% endif %}><span class="plain-tag">{{ value(i.intervention_type) }}</span><h4>{{ value(i.intervention_name) }}</h4><div class="source-text">{{ value(i.description) }}</div>{% if i.aliases %}<p class="small">Other names: {% for alias in i.aliases %}{{ value(alias) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}</div>{% else %}<p class="missing">No resolved intervention links for this arm.</p>{% endfor %}
+    </article>{% else %}<p class="missing">No protocol arms reported.</p>{% endfor %}</section>
+    {% if data.unlinked %}<section class="panel content-panel"><h2>Other reported interventions</h2><p class="muted">These interventions have no resolved link to a protocol arm.</p>{% for i in data.unlinked %}<article class="record-card" id="intervention-{{ i.id }}"><span class="plain-tag">{{ value(i.intervention_type) }}</span><h3>{{ value(i.intervention_name) }}</h3><div class="source-text">{{ value(i.description) }}</div>{% if i.aliases %}<p>Other names: {{ i.aliases|join('; ') }}</p>{% endif %}</article>{% endfor %}</section>{% endif %}
+  {% elif section=='outcomes' %}
+    {% include 'outcomes.html' %}
+  {% elif section=='safety' %}
+    {% include 'safety.html' %}
+  {% elif section=='locations' %}
+    <section class="panel content-panel"><div class="eyebrow">STUDY SITES</div><h2>{{ data.pagination.total|number }} location records</h2><p class="muted">All current location records for this study. Location recruitment status is separate from overall study status.</p>
+    <div class="table-wrap"><table><thead><tr><th>Facility</th><th>City / state</th><th>Country</th><th>Postal code</th><th>Location status</th></tr></thead><tbody>{% for l in data.locations %}<tr id="site-{{ l.id }}"><td>{{ value(l.facility_name) }}</td><td>{{ value(l.city) }}<br><span class="muted">{{ value(l.state) }}</span></td><td>{{ value(l.country) }}</td><td>{{ value(l.postal_code) }}</td><td>{{ value(l.status) }}</td></tr>{% else %}<tr><td colspan="5">No location records reported.</td></tr>{% endfor %}</tbody></table></div>{{ pager(data.pagination,'location records') }}</section>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

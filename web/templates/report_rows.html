@@ -1,0 +1,23 @@
+{% if branches|length > 1 %}<nav class="report-sections" aria-label="Report sections">
+{% for key,label in branches.items() %}<a href="{{ query_url(report=key,page=1) }}#results" {% if branch==key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>{% endif %}
+{% if (question==6 or branch=='events') and not request.args.get('record_key') %}
+<form class="research-form" method="get" action="#results">
+  {{ hidden_args(['page','outcome_type'] if question==6 else ['page','category','terms']) }}
+  {% if question==6 %}<label>Outcome type<select name="outcome_type">{% for t in outcome_types %}<option {% if outcome==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  {% else %}<label>Event category<select name="category">{% for k in ['','SERIOUS','OTHER'] %}<option value="{{ k }}" {% if category==k %}selected{% endif %}>{{ k or 'Both categories' }}</option>{% endfor %}</select></label>
+  <label>Exact event names (one per line)<textarea name="terms" rows="2">{{ terms|join('\n') }}</textarea></label>{% endif %}
+  <button class="button secondary compact">Apply to {{ 'outcomes' if question==6 else 'events' }}</button>
+</form>{% endif %}
+{% if question==7 %}<p class="field-hint">Event filters apply to details only. Group summaries retain their original values, including missing counts.</p>{% endif %}
+{% set back = query_url(page=result.page) %}
+{% for nct_id,rows in result.rows|groupby('nct_id') %}
+<section class="panel report-study"><h3><a href="{{ url_for('study',nct=nct_id,back=back) }}">{{ rows[0].study_title or nct_id }}</a></h3><span class="nct-id">{{ nct_id }}</span>
+{% for row in rows %}<details class="report-record"><summary>
+{% for col in columns %}<span class="record-pair"><small>{{ col|field_label }}</small>{{ value(row[col]) }}</span>{% endfor %}</summary>
+<a class="source-record-link" href="{{ report_source(row,branch) }}">Open source record</a>
+<dl class="field-grid">{% for key,v in row.items() if key not in ['nct_id','study_title'] and key not in columns %}
+<div><dt>{{ key|field_label }}</dt><dd>
+{{ value(v) }}</dd></div>{% endfor %}</dl></details>{% endfor %}
+</section>{% else %}<p class="empty-state panel">No reported records match this selection.</p>{% endfor %}
+{{ pager(result,'rows','page','#results') }}

@@ -1,0 +1,45 @@
+{% macro value(v) -%}
+{% if v is none %}<span class="missing">Not reported</span>{% elif v == '' %}<span class="missing">Empty source value</span>{% else %}{{ v }}{% endif %}
+{%- endmacro %}
+
+{% macro results(v) -%}
+{% if v == 1 %}<span class="result-tag yes">Results posted</span>{% elif v == 0 %}<span class="result-tag">No posted results</span>{% else %}<span class="result-tag">Results status not reported</span>{% endif %}
+{%- endmacro %}
+
+{% macro status(v) -%}
+<span class="status {{ 'complete' if v == 'COMPLETED' else 'recruiting' if v == 'RECRUITING' else '' }}">{{ value(v) }}</span>
+{%- endmacro %}
+
+{% macro fields(record, keys) -%}
+<dl class="field-grid">{% for key in keys %}<div><dt>{{ key|field_label }}</dt><dd>{{ value(record.get(key)) }}</dd></div>{% endfor %}</dl>
+{%- endmacro %}
+
+{% macro narrative(label,v) -%}
+{% if v is not none %}<div class="narrative"><h3>{{ label }}</h3><div class="source-text">{{ value(v) }}</div></div>{% endif %}
+{%- endmacro %}
+
+{% macro pager(p,label='records',key='page',anchor='') -%}
+<div class="pagination">
+  <span>{{ p.first|number }}–{{ p.last|number }} of {{ p.total|number }} {{ label }}</span>
+  <nav aria-label="Pagination">
+    {% if p.page>1 %}<a class="button secondary compact" href="{{ query_url(**{key:1}) }}{{ anchor }}">First</a><a class="button secondary compact" rel="prev" href="{{ query_url(**{key:p.page-1}) }}{{ anchor }}">Previous</a>{% endif %}
+    <span class="page-number">Page {{ p.page|number }} of {{ p.pages|number }}</span>
+    {% if p.page<p.pages %}<a class="button secondary compact" rel="next" href="{{ query_url(**{key:p.page+1}) }}{{ anchor }}">Next</a><a class="button secondary compact" href="{{ query_url(**{key:p.pages}) }}{{ anchor }}">Last</a>{% endif %}
+  </nav>
+</div>
+{%- endmacro %}
+
+{% macro hidden_args(exclude) -%}
+{% for key, values in request.args.lists() if key not in exclude %}
+{% for item in values %}<input type="hidden" name="{{ key }}" value="{{ item }}">{% endfor %}
+{% endfor %}
+{%- endmacro %}
+
+{% macro filter_select(key,label,items,current,extra=none,pairs=()) -%}
+<div class="select-field"><label for="{{ key }}">{{ label }}</label>
+<select id="{{ key }}" name="{{ key }}"><option value="">Any</option>
+{% for item in items %}<option value="{{ item }}" {% if current==item|string %}selected{% endif %}>{{ item }}</option>{% endfor %}
+{% for code,text in pairs %}<option value="{{ code }}" {% if current==code %}selected{% endif %}>{{ text }}</option>{% endfor %}
+{% if extra %}<option value="{{ extra[0] }}" {% if current==extra[0] %}selected{% endif %}>{{ extra[1] }}</option>{% endif %}
+</select></div>
+{%- endmacro %}

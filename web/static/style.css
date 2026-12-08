@@ -1,0 +1,156 @@
+@charset "UTF-8";
+
+:root {
+  font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, dl { margin: 0; }
+main {
+  width: min(100% - 48px, 1040px);
+  margin-inline: auto;
+  min-height: 70vh;
+  padding-bottom: 16px;
+}
+h1, h2, h3, h4, strong { font-weight: 600; }
+h1 { font-size: 26px; line-height: 1.25; }
+h2 { font-size: 20px; line-height: 1.35; }
+h3 { font-size: 16px; }
+h4 { font-size: 14px; }
+h1, h2, h3, h4, dd, .source-text, summary { overflow-wrap: anywhere; }
+a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+button, input, select, textarea { font: inherit; }
+input:not([type=checkbox]):not([type=hidden]), select, textarea {
+  width: 100%; min-width: 0;
+  border-radius: 3px; padding: 7px 9px;
+}
+
+button, summary { cursor: pointer; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 7px 13px; border-radius: 3px;
+  font-size: 13px; text-decoration: none;
+}
+
+.compact { padding: 5px 10px; }
+
+.small, .field-hint, .text-link { font-size: 13px; }
+.nct-id { font-variant-numeric: tabular-nums; }
+.sr-only, .skip-link:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link:focus { position: absolute; top: 4px; left: 8px; z-index: 4; padding: 6px; }
+
+.search-intro { padding: 22px 0 8px; }
+.search-intro label { display: block; margin: 7px 0 5px; font-size: 13px; }
+.keyword-bar { display: flex; align-items: stretch; gap: 6px; }
+.keyword-bar input { flex: 1; font-size: 16px; }
+.keyword-bar .button { padding-inline: 20px; font-size: 14px; }
+.search-layout {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 28px;
+}
+.filters, .view-content { min-width: 0; }
+.more-filters > summary, .display-options > summary {
+  width: fit-content; padding-block: 5px; font-size: 13px;
+}
+#filter-form {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+  padding: 12px 0; margin: 4px 0 8px; border-block: 1px solid; font-size: 13px;
+}
+#filter-form .panel-heading { display: flex; align-items: baseline; justify-content: space-between; }
+#filter-form .panel-heading h2 { font-size: 16px; }
+#filter-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#filter-form .more-filters fieldset { margin-top: 12px; }
+#filter-form legend { margin-bottom: 6px; padding: 0; font-size: 14px; font-weight: 600; }
+#filter-form .field-hint { display: block; font-size: 12px; margin: 4px 0; }
+#condition-options {
+  list-style: none; margin: 2px 0; padding: 2px; max-height: 12rem; overflow-y: auto; border: 1px solid;
+}
+#condition-options li { padding: 3px 6px; cursor: pointer; overflow-wrap: anywhere; white-space: pre-wrap; }
+#condition-options li:hover, #condition-options [aria-selected="true"] { outline: 1px solid; outline-offset: -1px; }
+.status-options { max-height: 8rem; overflow-y: auto; padding-inline: 2px; }
+.check-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; overflow-wrap: anywhere; }
+.chips, .active-filters { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; overflow-wrap: anywhere; margin-bottom: 5px; }
+.remove-chip { border: 0; padding: 2px 5px; }
+.active-filters:not(:empty) { margin-bottom: 6px; }
+.active-filters { font-size: 13px; }
+#results { margin-top: 12px; border-top: 1px solid; padding-top: 10px; scroll-margin-top: 10px; }
+.results-toolbar { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.results-toolbar h2 { font-size: 18px; }
+.display-options { max-width: 100%; }
+.display-options > summary { margin-left: auto; }
+.sort-form, .research-form, .inline-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; }
+.sort-form { padding: 5px 0; }
+.sort-form label, .research-form label, .inline-form label { display: block; font-size: 13px; }
+.sort-form select, .research-form input, .research-form select, .research-form textarea { display: block; }
+.sort-form select { font-size: 13px; }
+.study-record { padding: 12px 0 13px; border-top: 1px solid; }
+.study-record header { display: flex; flex-direction: column; gap: 3px; }
+.study-record h3 { font-size: 17px; line-height: 1.32; }
+.study-title { text-decoration: none; }
+.study-title:hover, .study-title:focus-visible { text-decoration: underline; }
+.record-meta { order: 1; display: flex; flex-wrap: wrap; align-items: baseline; font-size: 12px; }
+.record-meta > * + *::before { content: "·"; padding-inline: 7px; }
+.condition-line, .match-note { order: 2; font-size: 13px; }
+
+.record-preview { margin-top: 6px; font-size: 13px; }
+.record-preview > div { display: grid; grid-template-columns: 115px minmax(0, 1fr); gap: 8px; padding: 1px 0; }
+
+.record-preview dd, .field-grid dd { margin: 0; }
+
+.record-preview small { white-space: nowrap; font-size: 12px; }
+.empty-state { padding: 20px 0; }
+.empty-state p { margin: 6px 0 14px; }
+.pagination, .pagination nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.pagination { justify-content: space-between; font-size: 13px; padding: 14px 0; border-top: 1px solid; }
+.pagination .button { border: 0; padding: 3px; text-decoration: underline; }
+
+.report-sections { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 10px 0; }
+.report-sections a { padding-block: 3px; font-size: 14px; }
+a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+.research-form, .inline-form { margin: 12px 0; }
+.research-form label, .research-form > *, .inline-form > * { max-width: 100%; }
+.inline-form select { width: auto; }
+.table-wrap { max-width: 100%; overflow: auto; margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+th, td { padding: 7px 9px; vertical-align: top; border-bottom: 1px solid; overflow-wrap: anywhere; }
+th { font-weight: 600; }
+
+.detail-intro { padding: 16px 0; border-bottom: 1px solid; }
+.detail-intro h1 { font-size: 23px; margin: 5px 0; }
+.eyebrow, .plain-tag, .study-badges, .condition-tags, .back-link { font-size: 13px; }
+.back-link { display: inline-block; margin-bottom: 8px; }
+.study-badges, .condition-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; }
+.detail-layout { display: grid; grid-template-columns: 165px minmax(0,1fr); gap: 24px; padding-top: 16px; }
+.section-nav { align-self: start; position: sticky; top: 10px; }
+.section-nav nav { display: grid; gap: 5px; margin: 8px 0; }
+.section-nav nav a { padding: 3px 0; font-size: 14px; }
+.detail-content { min-width: 0; }
+.content-panel { padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid; }
+.content-panel p, .content-panel h3, .content-panel h4, .narrative { margin-block: 7px; }
+.field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 20px; margin: 12px 0; }
+.field-grid dt { font-size: 12px; }
+.field-grid dd, .source-text { white-space: pre-wrap; font-size: 14px; overflow-wrap: anywhere; }
+.long-text, .record-card, .outcome-card, .report-study, .org-row, .group-definition { margin: 11px 0; }
+.report-study, .outcome-card, .report-record { border-top: 1px solid; padding-top: 10px; }
+.report-record, .outcome-body { margin-top: 10px; }
+.record-pair { display: inline-grid; gap: 2px; margin: 0 14px 6px 0; max-width: 100%; overflow-wrap: anywhere; font-size: 14px; }
+
+.hierarchy-level, .intervention { margin: 10px 0; border-left: 2px solid; padding-left: 12px; }
+.long-text { font-size: 13px; }
+#grouped-results { margin-top: 10px; }
+.select-field { min-width: 0; }
+#filter-form .select-field, .arm-filter { margin: 6px 0; }
+
+.search-views { display: flex; gap: 22px; border-bottom: 1px solid; margin: 4px 0 12px; }
+.search-views a { display: inline-block; padding: 5px 0; }
+.search-views a[aria-current="page"] { border-bottom: 3px solid; }
+.distribution-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.distribution-options select { width: auto; max-width: 100%; }
+.table-wrap th[scope="row"] { white-space: break-spaces; font-weight: 400; text-align: left; }

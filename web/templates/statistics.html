@@ -1,0 +1,47 @@
+{% if group_by=='conditions' %}
+<section aria-labelledby="condition-heading">
+  <h3 id="condition-heading">{{ groups_page.total|number }} condition labels</h3>
+  <p class="field-hint">Each study counts once per label. Select a count to see those studies.</p>
+  <div class="table-wrap"><table><caption class="sr-only">Condition distribution in the matching studies</caption>
+    <thead><tr><th scope="col">Rank</th><th scope="col">Condition</th><th scope="col">Studies</th><th scope="col">Condition filter</th></tr></thead>
+    <tbody>{% for row in groups_page.rows %}<tr>
+      <td>{{ row.disease_rank|number }}</td><th scope="row">{{ row.condition_name }}</th>
+      <td><a class="cell-count" href="{{ cell_link('required_condition',row.condition_name) }}" aria-label="{{ row.study_count }} studies with {{ row.condition_name }}">{{ row.study_count|number }}</a></td>
+      <td>{% if row.condition_name in selected.condition %}Selected{% else %}<a href="{{ cell_link(condition=selected.condition + [row.condition_name]) }}" aria-label="Add {{ row.condition_name }} to condition filter">Add to condition filter</a>{% endif %}</td>
+    </tr>{% else %}<tr><td colspan="4">No condition labels in this selection.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {{ pager(groups_page,'condition labels','stat_page','#results') }}
+</section>
+{% else %}
+<section id="grouped-results" aria-labelledby="group-title">
+<h3 id="group-title">{{ group_choices[group_by] }}</h3>
+{% if group_by=='years' %}
+<div class="table-wrap"><table><thead><tr><th>Start year</th><th>Overall status</th><th>Studies</th><th>With results</th></tr></thead><tbody>
+{% for row in groups_page.rows %}
+{% set subset = {'year':row.start_year if row.start_year is not none else 'unknown','status':row.overall_status if row.overall_status is not none else missing_code} %}
+<tr><td>{{ row.start_year if row.start_year is not none else 'Unknown year' }}</td><td>{{ value(row.overall_status) }}</td>
+<td><a href="{{ cell_link(**subset) }}">{{ row.study_count|number }}</a></td>
+<td>{% if row.studies_with_results %}<a href="{{ cell_link(posted='1',**subset) }}">{{ row.studies_with_results|number }}</a>{% else %}0{% endif %}</td></tr>
+{% else %}<tr><td colspan="4">No matching studies.</td></tr>{% endfor %}
+</tbody></table></div>
+{% elif group_by=='organizations' %}
+<form method="get" class="research-form" action="#grouped-results">{{ hidden_args(['name','stat_page']) }}
+<label>Find a name in this ranking<input type="search" name="name" value="{{ name }}" maxlength="512"></label><button>Find</button></form>
+<p>{{ groups_page.total|number }} of {{ names_total|number }} organization names. Each study counts once in the total across roles.</p>
+<div class="table-wrap"><table><thead><tr><th>Rank in this search</th><th>Original organization name</th><th>Lead sponsor</th><th>Collaborator</th><th>Total studies</th></tr></thead><tbody>
+{% for row in groups_page.rows %}<tr><td>{{ row.organization_rank|number }}</td><td>{{ row.organization_name }}</td>
+{% for field,key in [('lead_sponsor_studies','lead_org'),('collaborator_studies','collab_org'),('total_studies','member_org')] %}
+<td>{% if row[field] %}<a href="{{ cell_link(key,row.organization_name) }}">{{ row[field]|number }}</a>{% else %}0{% endif %}</td>
+{% endfor %}</tr>{% else %}<tr><td colspan="5">No matching organization names.</td></tr>{% endfor %}
+</tbody></table></div>
+{% elif group_by=='combinations' %}
+<p>{{ totals|length }} combinations · {{ cells|length }} reported combination and allocation pairs. Types are linked within one arm. A study may appear in multiple rows.</p>
+<div class="table-wrap"><table><thead><tr><th>Types in the same arm</th><th>All allocations</th>{% for a in allocations %}<th>{{ value(a) }}</th>{% endfor %}</tr></thead><tbody>
+{% for combo in groups_page.rows %}<tr><td>{{ combo }}</td><td><a href="{{ cell_link('arm_combo',combo) }}">{{ totals[combo]|number }}</a></td>
+{% for a in allocations %}<td>{% if (combo,a) in cells %}<a href="{{ cell_link('arm_combo',combo,allocation=a if a is not none else missing_code) }}">{{ cells[(combo,a)]|number }}</a>{% else %}0{% endif %}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ 2+allocations|length }}">No arm combinations in this search.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+{{ pager(groups_page, 'groups', 'stat_page', '#grouped-results') }}
+</section>
+{% endif %}

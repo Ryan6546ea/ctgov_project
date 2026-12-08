@@ -1,0 +1,22 @@
+<section class="panel content-panel">
+<div class="section-title"><div class="eyebrow">REPORTED RESULTS</div><h2>Reported outcomes</h2></div>
+<form class="inline-form" method="get"><input type="hidden" name="section" value="outcomes"><input type="hidden" name="back" value="{{ back }}"><label for="outcome-type">Outcome type</label><select id="outcome-type" name="outcome_type">{% for t in outcome_types %}<option {% if data.outcome_type==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select><button class="button secondary compact">Apply</button></form>
+<p class="small">{{ data.measures|length }} displayed of {{ data.total_measures }} reported outcome measures.</p>
+{% for m in data.measures %}
+<details id="measure-{{ m.id }}" class="outcome-card" {% if loop.first %}open{% endif %}><summary><span class="plain-tag">{{ value(m.outcome_type) }}</span><strong>{{ value(m.title) }}</strong></summary><div class="outcome-body">
+{{ narrative('Description',m.description) }}
+{{ fields(m,['time_frame','unit_of_measure','param_type','dispersion_type','population_description','reporting_status']) }}
+<h3>Reported groups</h3>{% for g in m.groups %}<div class="group-definition"><strong>{{ value(g.title) }}</strong><span class="small muted"> · {{ value(g.raw_group_id) }}</span><div class="source-text">{{ value(g.description) }}</div></div>{% else %}<p class="missing">No groups reported for this measure.</p>{% endfor %}
+<h3>Measurements</h3>
+{% for cl in m.classes %}<div class="hierarchy-level" id="class-{{ cl.id }}"><h4>Class: {{ value(cl.title) }}</h4>
+  {% for cat in cl.categories %}<div class="category" id="category-{{ cat.id }}"><h4>Category: {{ value(cat.title) }}</h4>
+    <div class="table-wrap"><table><thead><tr><th>Group</th><th>Value</th><th>Spread</th><th>Lower limit</th><th>Upper limit</th><th>Comment</th></tr></thead><tbody>
+    {% for v in cat.measurements %}<tr id="measurement-{{ cat.id }}-{{ v.source_order }}"><td>{{ value(v.group_title) }}<div class="small muted">{{ value(v.raw_group_id) }}</div></td><td>{{ value(v.value_raw) }}</td><td>{{ value(v.spread_raw) }}</td><td>{{ value(v.lower_limit_raw) }}</td><td>{{ value(v.upper_limit_raw) }}</td><td class="source-text">{{ value(v.comment) }}</td></tr>{% else %}<tr><td colspan="6">No measurements reported for this category.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>{% else %}<p class="missing">No categories reported for this class.</p>{% endfor %}
+</div>{% else %}<p class="missing">No measurement classes reported. The outcome measure is retained.</p>{% endfor %}
+</div></details>
+{% else %}<div class="empty-inline"><h3>{{ 'No reported outcome measures' if data.total_measures == 0 else 'No reported outcomes in this category' }}</h3>{% if data.total_measures %}<p>Select ALL to view the other categories.</p>{% endif %}</div>{% endfor %}
+</section>
+
+<section class="panel content-panel"><h2>Planned outcomes</h2>{% for p in data.planned %}<details class="record-card"><summary><span class="plain-tag">{{ p.outcome_kind }}</span> {{ value(p.measure_name) }}</summary>{{ narrative('Description',p.description) }}{{ narrative('Time frame',p.time_frame) }}</details>{% else %}<p class="missing">No planned outcome records reported.</p>{% endfor %}</section>
